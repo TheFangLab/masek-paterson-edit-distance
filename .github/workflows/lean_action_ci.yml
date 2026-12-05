@@ -1,0 +1,33 @@
+name: Lean Action CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build & Verify Proofs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build, audit axioms, and re-check with the kernel
+        uses: leanprover/lean-action@v1
+        env:
+          # leanchecker checks modules in parallel, each loading its full import
+          # environment; lean-action recommends capping this on hosted runners.
+          LEAN_NUM_THREADS: "1"
+        with:
+          # Fetch prebuilt Mathlib .olean files (pinned by lake-manifest.json).
+          use-mathlib-cache: true
+          # Fail if any declaration under `MasekPaterson` depends on an axiom
+          # outside the standard three (in particular `sorryAx`).
+          axiom-audit: true
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
+          axiom-audit-root: "MasekPaterson"
+          # Replay every declaration of every project module through the kernel.
+          leanchecker: true

@@ -1,0 +1,22 @@
+name = "MasekPaterson"
+version = "0.1.0"
+description = "Lean 4 formalization of the Masek–Paterson (Four-Russians) edit distance algorithm: correctness and O(mn / log n) running time on a word RAM"
+keywords = ["math", "algorithms", "edit-distance", "four-russians", "masek-paterson", "lean4"]
+homepage = "https://github.com/TheFangLab/masek-paterson-edit-distance"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+readmeFile = "README.md"
+defaultTargets = ["MasekPaterson"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "MasekPaterson"
+allowNonModules = true

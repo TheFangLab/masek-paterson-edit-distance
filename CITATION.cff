@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+type: software
+title: "Masek–Paterson Edit Distance in Lean 4"
+abstract: >-
+  A Lean 4 / Mathlib formalization of the Masek–Paterson ("Four-Russians")
+  edit distance algorithm: the block state-transition equivalence with the
+  Wagner–Fischer dynamic program, and a deep-embedded word-RAM program with
+  proofs of correctness and an O(mn / log n) running-time bound.
+authors:
+  - name: "Sun Yat-sen University"
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/TheFangLab/masek-paterson-edit-distance"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - edit distance
+  - Levenshtein distance
+  - Four Russians
+  - Masek–Paterson
+references:
+  - type: article
+    title: "A faster algorithm computing string edit distances"
+    authors:
+      - family-names: Masek
+        given-names: William J.
+      - family-names: Paterson
+        given-names: Michael S.
+    journal: "Journal of Computer and System Sciences"
+    volume: 20
+    issue: 1
+    start: 18
+    end: 31
+    year: 1980
