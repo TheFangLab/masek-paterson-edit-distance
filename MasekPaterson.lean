@@ -18,4 +18,8 @@ import MasekPaterson.WRAM.Preprocess
 import MasekPaterson.WRAM.MainLoop
 import MasekPaterson.WRAM.Setup
 import MasekPaterson.WRAM.Final
+import MasekPaterson.WRAM.Packed.Codes
+import MasekPaterson.WRAM.Packed.Init
+import MasekPaterson.WRAM.Packed.Loop
+import MasekPaterson.WRAM.Packed.Final
 import MasekPaterson.AxiomCheck

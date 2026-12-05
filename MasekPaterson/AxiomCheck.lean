@@ -10,6 +10,7 @@ import MasekPaterson.Equivalence
 import MasekPaterson.WRAM.Examples
 import MasekPaterson.WRAM.Encoding
 import MasekPaterson.WRAM.Final
+import MasekPaterson.WRAM.Packed.Final
 
 /-!
 # Axiom Verification (`#print axioms`)
@@ -58,3 +59,13 @@ This module audits the foundational axioms depended upon by every main theorem i
 #print axioms MasekPaterson.WRAM.totalCost_bound
 #print axioms MasekPaterson.WRAM.masekPaterson_wordRAM
 #print axioms MasekPaterson.WRAM.masekPaterson_wordRAM_fintype
+
+-- 7. Packed boundaries: correctness and O(mn / log² n) time (`WRAM/Packed/*.lean`)
+#print axioms MasekPaterson.WRAM.conv3_packF
+#print axioms MasekPaterson.WRAM.entry_out
+#print axioms MasekPaterson.WRAM.runs_pBlock
+#print axioms MasekPaterson.WRAM.runs_packedPhase
+#print axioms MasekPaterson.WRAM.runs_mpPackedProgram
+#print axioms MasekPaterson.WRAM.packedTotalCost_bound
+#print axioms MasekPaterson.WRAM.masekPaterson_wordRAM_packed
+#print axioms MasekPaterson.WRAM.masekPaterson_wordRAM_packed_fintype

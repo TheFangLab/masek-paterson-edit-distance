@@ -6,7 +6,7 @@ abstract: >-
   A Lean 4 / Mathlib formalization of the Masek–Paterson ("Four-Russians")
   edit distance algorithm: the block state-transition equivalence with the
   Wagner–Fischer dynamic program, and a deep-embedded word-RAM program with
-  proofs of correctness and an O(mn / log n) running-time bound.
+  proofs of correctness and an O(mn / log² n) running-time bound.
 authors:
   - name: "Sun Yat-sen University"
 version: 0.1.0

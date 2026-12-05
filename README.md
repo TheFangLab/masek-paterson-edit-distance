@@ -6,8 +6,9 @@
 [![CI](https://github.com/TheFangLab/masek-paterson-edit-distance/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/TheFangLab/masek-paterson-edit-distance/actions/workflows/lean_action_ci.yml)
 
 A Lean 4 / Mathlib formalization of the Masek–Paterson ("Four-Russians") algorithm for
-unit-cost Levenshtein edit distance: its **correctness**, and its **O(mn / log n) running time**
-on a word RAM. No `sorry`, no custom axioms.
+unit-cost Levenshtein edit distance over a fixed alphabet. It proves the algorithm **correct**
+and proves that it runs in **O(mn / log² n + m + n)** time on a word RAM; for m = n this is
+O(n² / log² n). No `sorry`, no custom axioms.
 
 ## Main results
 
@@ -22,25 +23,37 @@ theorem masekPatersonDist_eq_editDist :
       masekPatersonDist t ht u v = editDist u v
 ```
 
-**2. Running time on a word RAM** (`WRAM/Final.lean`). The algorithm is written as a program
-`mpProgram` of a deep-embedded word RAM, where each operation costs the number of `W`-bit words
-of its operands. For an alphabet `{0, …, σ-1}` and words of Θ(log(m+n)) bits, the program
-outputs `editDist u v` within T = O(mn / log n + m + n) steps (for m = n: O(n² / log n)):
+**2. Running time on a word RAM** (`WRAM/`). The algorithm is a program of a deep-embedded word
+RAM in which each operation costs the number of `W`-bit words of its operands. Words have
+Θ(log(m+n)) bits and blocks have side t = Θ(log n). A preprocessing step tabulates `blockStep`
+for every possible block, and each block is then answered by one table lookup. Two programs
+are verified. They share the setup and the table and differ in how block boundaries are stored:
+
+| Program | Boundaries | Cost per block | Total time | Theorem |
+| :--- | :--- | :--- | :--- | :--- |
+| `mpPackedProgram` | packed in one word per block side | O(1) | O(mn / log² n + m + n) | `masekPaterson_wordRAM_packed` |
+| `mpProgram` | one array entry per DP cell | O(t) | O(mn / log n + m + n) | `masekPaterson_wordRAM` |
+
+`mpPackedProgram` builds each table key arithmetically from packed words. The table output is
+packed in base 3, so it is turned back into packed form with a second, smaller lookup table.
+The main theorem, for an alphabet `{0, …, σ-1}`:
 
 ```lean
-theorem masekPaterson_wordRAM (σ : ℕ) (hσ : 0 < σ) :
+theorem masekPaterson_wordRAM_packed (σ : ℕ) (hσ : 0 < σ) :
     ∃ C : ℕ, ∀ (u v : List ℕ), (∀ a ∈ u, a < σ) → (∀ a ∈ v, a < σ) →
       ∀ W : ℕ, (3 * σ) ^ 4 * (3 * (u.length + v.length) + 4) < W →
-        ∃ (s' : State) (T : ℕ), BigStep W mpProgram (initState σ u v) s' T ∧
+        ∃ (s' : State) (T : ℕ), BigStep W mpPackedProgram (initState σ u v) s' T ∧
           s'.vars "res" = editDist u v ∧
-          T * (Nat.log 2 v.length + 1) ≤
-            C * (u.length * v.length + (u.length + v.length + 1) * (Nat.log 2 v.length + 1))
+          T * (Nat.log 2 v.length + 1) ^ 2 ≤
+            C * (u.length * v.length +
+              (u.length + v.length + 1) * (Nat.log 2 v.length + 1) ^ 2)
 ```
 
-`masekPaterson_wordRAM_fintype` gives the same result over any finite alphabet type.
+`masekPaterson_wordRAM` states the same for `mpProgram` with exponent 1. The `_fintype`
+versions of both theorems apply to strings over any finite alphabet type.
 
-**Scope.** The constant `C` depends on the alphabet size σ (fixed). The algorithm computes the
-distance only (no alignment), with unit costs. The word RAM is a model defined in this project.
+**Scope.** The constant `C` depends on the alphabet size σ. The programs compute the distance
+only (no alignment), with unit costs. The word RAM is a model defined in this project.
 
 ## Files
 
@@ -50,8 +63,9 @@ distance only (no alignment), with unit costs. The word RAM is a model defined i
 | `WagnerFischer.lean` | Wagner–Fischer DP and its correctness |
 | `BlockTransition.lean`, `Equivalence.lean` | Step bounds, translation invariance, `blockStep`, result 1 |
 | `WRAM/Basic.lean`, `WRAM/Logic.lean` | Word RAM syntax, cost semantics, program logic |
-| `WRAM/Encoding.lean` … `WRAM/Setup.lean` | Table encoding, block DP, preprocessing, main loop, setup |
-| `WRAM/Final.lean` | The whole program and result 2 |
+| `WRAM/Encoding.lean` … `WRAM/Setup.lean` | Table encoding, block DP, preprocessing, setup, main loop of `mpProgram` |
+| `WRAM/Final.lean` | `mpProgram` and its time bound |
+| `WRAM/Packed/*.lean` | Packed codes, initialisation, O(1) block step, `mpPackedProgram` and its time bound |
 | `AxiomCheck.lean` | `#print axioms` for the main theorems |
 
 ## Build and verify
