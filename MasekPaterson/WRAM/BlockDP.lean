@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Pointwise Block DP, Difference Codes, and the Global Edit-Distance Table
 
-This module gives the pure mathematics behind the RAM implementation of Masek–Paterson.
+This module gives the pure mathematics behind the RAM implementation of Masek-Paterson.
 
 * `locD U V L T i j : ℤ` is the edit-distance DP on a block anchored at `0`, with row characters
   `U`, column characters `V`, left boundary difference codes `L` and top codes `T` (a code is a
@@ -185,7 +185,7 @@ section Global
 
 variable (u v : List ℕ)
 
-/-- The global Wagner–Fischer table, as integers. -/
+/-- The global Wagner-Fischer table, as integers. -/
 noncomputable def globalD (i j : ℕ) : ℤ := (editDist (u.take i) (v.take j) : ℤ)
 
 theorem take_succ_eq {l : List ℕ} {i : ℕ} (h : i < l.length) :

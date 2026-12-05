@@ -6,9 +6,9 @@ import MasekPaterson.WagnerFischer
 import Mathlib.Data.Fintype.Basic
 
 /-!
-# Masek–Paterson Block State-Transition & Translation Invariance
+# Masek-Paterson Block State-Transition & Translation Invariance
 
-This module establishes the core mathematical foundation of the Masek–Paterson ("Four-Russians")
+This module establishes the core mathematical foundation of the Masek-Paterson ("Four-Russians")
 algorithm on `r × c` dynamic programming subgrids:
 
 1. **Finite Step Differences (`StepDiff`)**: Adjacent horizontal and vertical entries in any DP
@@ -228,7 +228,7 @@ section SubgridDP
 
 variable {α : Type*} [DecidableEq α]
 
-/-- Single-cell Wagner–Fischer transition over `ℤ` (supporting negative values in zero-anchored
+/-- Single-cell Wagner-Fischer transition over `ℤ` (supporting negative values in zero-anchored
 subgrids while coinciding with `wfStep` on non-negative tables). -/
 def dpStepInt (a b : α) (diag top left : ℤ) : ℤ :=
   min (min (top + 1) (left + 1)) (diag + (subCost a b : ℤ))
@@ -470,7 +470,7 @@ theorem evalSubgrid_append_cols :
 
 /-! ### Zero-Anchored Block Lookup Operator (`blockStep`) -/
 
-/-- **Zero-Anchored Masek–Paterson Block Transition (`blockStep`)**:
+/-- **Zero-Anchored Masek-Paterson Block Transition (`blockStep`)**:
 Maps local block substrings `(uBlk, vBlk)` and incoming `(leftDiffs, topDiffs)` vectors directly
 to outgoing `(botDiffs, rightDiffs)` vectors by anchoring the top-left corner at `0`.
 
@@ -496,7 +496,7 @@ theorem length_blockStep (uBlk : List α) (leftDiffs : List StepDiff)
     (prefixSums 0 topDiffs) hl ht
   simp [blockStep, hb, hr]
 
-/-- **Masek–Paterson Block State-Transition Theorem**:
+/-- **Masek-Paterson Block State-Transition Theorem**:
 Evaluating ANY `r × c` subgrid anchored at an arbitrary integer `corner : ℤ` with `StepDiff`
 boundaries `(leftDiffs, topDiffs)` reconstructs its exact output bottom and right boundaries
 purely from the `corner`-independent zero-anchored lookup `blockStep`. -/

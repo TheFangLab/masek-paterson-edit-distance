@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import MasekPaterson.EditTrace
 
 /-!
-# Wagner–Fischer 2D Dynamic Programming Recurrence & Equivalence
+# Wagner-Fischer 2D Dynamic Programming Recurrence & Equivalence
 
-This module defines the computable 2D Wagner–Fischer dynamic programming algorithm for
+This module defines the computable 2D Wagner-Fischer dynamic programming algorithm for
 unit-cost Levenshtein edit distance and proves its exact equivalence with the declarative
 minimum edit-trace specification `editDist`:
 
@@ -16,10 +16,10 @@ minimum edit-trace specification `editDist`:
 ## Main Definitions
 
 * `MasekPaterson.subCost a b`: Substitution cost (`0` if `a = b`, `1` otherwise).
-* `MasekPaterson.wfStep a b diag top left`: Single-cell Wagner–Fischer transition over `ℕ`.
+* `MasekPaterson.wfStep a b diag top left`: Single-cell Wagner-Fischer transition over `ℕ`.
 * `MasekPaterson.wfScanRow`: Computable row transition scanning one character of `u` across `v`.
 * `MasekPaterson.wfTable`: Full `(u.length + 1) × (v.length + 1)` DP table (all rows).
-* `MasekPaterson.wagnerFischer u v`: Computable Wagner–Fischer edit distance.
+* `MasekPaterson.wagnerFischer u v`: Computable Wagner-Fischer edit distance.
 
 ## Main Results
 
@@ -45,7 +45,7 @@ theorem subCost_self (a : α) : subCost a a = 0 := by simp [subCost]
 theorem subCost_le_one (a b : α) : subCost a b ≤ 1 := by
   unfold subCost; split_ifs <;> omega
 
-/-- Single-cell Wagner–Fischer recurrence over `ℕ`:
+/-- Single-cell Wagner-Fischer recurrence over `ℕ`:
 `min (min (top + 1) (left + 1)) (diag + subCost a b)`. -/
 def wfStep (a b : α) (diag top left : ℕ) : ℕ :=
   min (min (top + 1) (left + 1)) (diag + subCost a b)
@@ -85,7 +85,7 @@ theorem length_wfNextFullRow (a : α) (v : List α) (fullRow : List ℕ)
       simp only [List.length_cons, Nat.add_right_cancel_iff] at h
       simp [wfNextFullRow, length_wfScanRow _ _ _ _ _ h]
 
-/-- Initial row `i = 0` of the Wagner–Fischer table: `[0, 1, ..., v.length]`. -/
+/-- Initial row `i = 0` of the Wagner-Fischer table: `[0, 1, ..., v.length]`. -/
 def wfInitFullRow (v : List α) : List ℕ :=
   List.range (v.length + 1)
 
@@ -100,14 +100,14 @@ theorem length_wfInitFullRow (v : List α) :
 def wfFinalRow (u v : List α) : List ℕ :=
   u.foldl (fun row a => wfNextFullRow a v row) (wfInitFullRow v)
 
-/-- Full 2D Wagner–Fischer DP table (`u.length + 1` rows, each of length `v.length + 1`). -/
+/-- Full 2D Wagner-Fischer DP table (`u.length + 1` rows, each of length `v.length + 1`). -/
 def wfTable (u v : List α) : List (List ℕ) :=
   let rec go : List α → List ℕ → List (List ℕ)
     | [], row => [row]
     | a :: us, row => row :: go us (wfNextFullRow a v row)
   go u (wfInitFullRow v)
 
-/-- Computable 2D Wagner–Fischer edit distance between `u` and `v`, extracted from the
+/-- Computable 2D Wagner-Fischer edit distance between `u` and `v`, extracted from the
 bottom-right cell `D(u.length, v.length)` of the DP table. -/
 def wagnerFischer (u v : List α) : ℕ :=
   (wfFinalRow u v).getLastD 0
@@ -212,7 +212,7 @@ theorem wfFinalRow_spec (u v : List α) :
   refine ⟨hout, fun j hj => ?_⟩
   simpa [wfFinalRow] using hfinal j hj
 
-/-- **Wagner–Fischer Equivalence Theorem**:
+/-- **Wagner-Fischer Equivalence Theorem**:
 The computable 2D dynamic programming recurrence `wagnerFischer u v` equals the declarative
 minimum edit script cost `editDist u v`. -/
 theorem wagnerFischer_eq_editDist (u v : List α) :

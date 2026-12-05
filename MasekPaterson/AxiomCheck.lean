@@ -27,7 +27,7 @@ This module audits the foundational axioms depended upon by every main theorem i
 #print axioms MasekPaterson.editDist_append_singleton
 #print axioms MasekPaterson.WithLevenshtein.instMetricSpace
 
--- 2. Wagner–Fischer 2D DP Equivalence (`WagnerFischer.lean`)
+-- 2. Wagner-Fischer 2D DP Equivalence (`WagnerFischer.lean`)
 #print axioms MasekPaterson.wagnerFischer_eq_editDist
 
 -- 3. Finite `StepDiff`, Bounded Differences & Subgrid Translation Invariance (`BlockTransition.lean`)
@@ -37,7 +37,7 @@ This module audits the foundational axioms depended upon by every main theorem i
 #print axioms MasekPaterson.evalSubgrid_add_const
 #print axioms MasekPaterson.evalSubgrid_eq_blockStep
 
--- 4. Tiled Masek–Paterson Block State-Transition Equivalence (`Equivalence.lean`)
+-- 4. Tiled Masek-Paterson Block State-Transition Equivalence (`Equivalence.lean`)
 #print axioms MasekPaterson.blockStep_curl_zero
 #print axioms MasekPaterson.masekPatersonDist_eq_wagnerFischer
 #print axioms MasekPaterson.masekPatersonDist_eq_editDist
@@ -48,7 +48,7 @@ This module audits the foundational axioms depended upon by every main theorem i
 #print axioms MasekPaterson.WRAM.runs_while
 #print axioms MasekPaterson.WRAM.Examples.sumProg_runs
 
--- 6. Masek–Paterson as a word-RAM program: correctness and O(mn / log n) time (`WRAM/*.lean`)
+-- 6. Masek-Paterson as a word-RAM program: correctness and O(mn / log n) time (`WRAM/*.lean`)
 #print axioms MasekPaterson.WRAM.block_eq_global
 #print axioms MasekPaterson.WRAM.runs_blockProg
 #print axioms MasekPaterson.WRAM.runs_preprocess

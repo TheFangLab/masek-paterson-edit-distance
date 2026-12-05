@@ -6,7 +6,7 @@ import MasekPaterson.WRAM.Setup
 import MasekPaterson.WagnerFischer
 
 /-!
-# The Masek–Paterson Algorithm on the Word RAM: Main Theorem
+# The Masek-Paterson Algorithm on the Word RAM: Main Theorem
 
 `mpProgram = setup ;; preprocess ;; mainPhase` is a concrete program of the deep-embedded word
 RAM (`MasekPaterson.WRAM.Com`). It is run from `initState σ u v`, in which the strings are
@@ -25,7 +25,7 @@ namespace MasekPaterson.WRAM
 
 /-! ### The program and its input -/
 
-/-- The Masek–Paterson program. -/
+/-- The Masek-Paterson program. -/
 def mpProgram : Com := setup ;; preprocess ;; mainPhase
 
 /-- Initial state: strings in the arrays `u` and `v`, alphabet size and lengths in registers. -/
@@ -136,7 +136,7 @@ theorem totalCost_bound {σ : ℕ} (hσ : 0 < σ) (m n : ℕ) :
 
 /-! ### The main theorem -/
 
-/-- **Masek–Paterson on the word RAM.** For every alphabet size `σ` there is a constant `C` such
+/-- **Masek-Paterson on the word RAM.** For every alphabet size `σ` there is a constant `C` such
 that for all strings `u`, `v` over `{0, …, σ-1}` and every word capacity `W` with
 `W > (3σ)^4 (3(|u| + |v|) + 4)`, the program `mpProgram` started on `initState σ u v` terminates
 in a state whose register `res` holds `editDist u v`, after a number of steps `T` with
@@ -191,7 +191,7 @@ theorem editDist_map {f : α → β} (hf : Function.Injective f) (u v : List α)
 
 end Alphabet
 
-/-- **Masek–Paterson on the word RAM, any finite alphabet.** Strings over a finite type `α` are
+/-- **Masek-Paterson on the word RAM, any finite alphabet.** Strings over a finite type `α` are
 encoded by `Fintype.equivFin`; the same program computes their edit distance within
 `O(|u| |v| / log |v| + |u| + |v|)` steps. -/
 theorem masekPaterson_wordRAM_fintype (α : Type*) [Fintype α] [DecidableEq α]

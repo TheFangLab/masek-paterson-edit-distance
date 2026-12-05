@@ -70,7 +70,7 @@ theorem runs_packedPhase {σ t : ℕ} {u v : List ℕ} (hb : MainBounds W σ t u
 
 /-! ### The whole program -/
 
-/-- The packed Masek–Paterson program. -/
+/-- The packed Masek-Paterson program. -/
 def mpPackedProgram : Com := setup ;; preprocess ;; packedPhase
 
 /-- Total cost bound of `mpPackedProgram`. -/
@@ -183,7 +183,7 @@ theorem packedTotalCost_bound {σ : ℕ} (hσ : 0 < σ) (m n : ℕ) :
 
 /-! ### The main theorem -/
 
-/-- **Masek–Paterson with packed boundaries on the word RAM.** For every alphabet size `σ` there
+/-- **Masek-Paterson with packed boundaries on the word RAM.** For every alphabet size `σ` there
 is a constant `C` such that for all strings `u`, `v` over `{0, …, σ-1}` and every word capacity
 `W > (3σ)^4 (3(|u| + |v|) + 4)`, the program `mpPackedProgram` started on `initState σ u v`
 terminates with `res = editDist u v` after `T` steps, where

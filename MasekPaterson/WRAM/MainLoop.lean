@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import MasekPaterson.WRAM.Preprocess
 
 /-!
-# The Main Masek–Paterson Loop
+# The Main Masek-Paterson Loop
 
 The strings are stored as code arrays `u` (length `m`) and `v` (length `n`). The array `hor`
 holds the horizontal difference codes of the current block-row boundary and `ver` the vertical
@@ -616,7 +616,7 @@ def sumLoop : Com :=
   forUp "k" "n" (.assign "res" (Exp.var "res" + Exp.load "hor" (.var "k"))) ;;
   .assign "res" (Exp.var "res" - .var "n")
 
-/-- The main phase of Masek–Paterson. -/
+/-- The main phase of Masek-Paterson. -/
 def mainPhase : Com := mainAllocs ;; forUp "bi" "nbr" blockRow ;; sumLoop
 
 /-- What the main phase needs from the preceding phases (everything in `MainCtx` except the

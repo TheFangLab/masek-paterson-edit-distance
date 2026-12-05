@@ -60,7 +60,7 @@ only (no alignment), with unit costs. The word RAM is a model defined in this pr
 | File | Contents |
 | :--- | :--- |
 | `EditTrace.lean`, `Metric.lean` | `editDist` as minimum edit-script cost; metric space instance |
-| `WagnerFischer.lean` | Wagner–Fischer DP and its correctness |
+| `WagnerFischer.lean` | Wagner-Fischer DP and its correctness |
 | `BlockTransition.lean`, `Equivalence.lean` | Step bounds, translation invariance, `blockStep`, result 1 |
 | `WRAM/Basic.lean`, `WRAM/Logic.lean` | Word RAM syntax, cost semantics, program logic |
 | `WRAM/Encoding.lean` … `WRAM/Setup.lean` | Table encoding, block DP, preprocessing, setup, main loop of `mpProgram` |
@@ -91,9 +91,9 @@ module.
 ## References
 
 - W. J. Masek and M. S. Paterson, "A faster algorithm computing string edit distances,"
-  *J. Comput. Syst. Sci.* 20(1):18–31, 1980.
+  *J. Comput. Syst. Sci.* 20(1):18-31, 1980.
 - R. A. Wagner and M. J. Fischer, "The string-to-string correction problem,"
-  *J. ACM* 21(1):168–173, 1974.
+  *J. ACM* 21(1):168-173, 1974.
 
 To cite this project, use [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button).
 

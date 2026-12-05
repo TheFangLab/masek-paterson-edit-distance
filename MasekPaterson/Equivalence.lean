@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import MasekPaterson.BlockTransition
 
 /-!
-# Masek–Paterson Tiled Evaluation & Main Equivalence Theorem
+# Masek-Paterson Tiled Evaluation & Main Equivalence Theorem
 
-This module defines the computable tiled Masek–Paterson ("Four-Russians") algorithm
+This module defines the computable tiled Masek-Paterson ("Four-Russians") algorithm
 `masekPatersonDist t ht u v` for arbitrary positive block size `t > 0`, propagating state across
 the tiled `(⌈m/t⌉ × ⌈n/t⌉)` block grid **exclusively** via the zero-anchored `blockStep` operator,
 and proves its exact equivalence with the declarative unit-cost Levenshtein edit distance:
@@ -186,7 +186,7 @@ def initBlocks {α : Type*} (t : ℕ) (ht : 0 < t) (s : List α) :
     List (List α × List StepDiff) :=
   (chunks t ht s).map fun blk => (blk, List.replicate blk.length StepDiff.posOne)
 
-/-- **Computable Masek–Paterson Tiled Edit Distance**:
+/-- **Computable Masek-Paterson Tiled Edit Distance**:
 Partitions `u` and `v` into blocks of size at most `t`, propagates `StepDiff` vectors through
 all blocks using **only** `blockStep`, and reconstructs `D(m, n)` from `D(m, 0) = u.length` plus
 the sum of bottom boundary `StepDiff`s. -/
@@ -351,7 +351,7 @@ theorem masekPatersonDist_eq_wagnerFischer (t : ℕ) (ht : 0 < t) (u v : List α
   rw [← hlast]
   exact Int.toNat_natCast (wagnerFischer u v)
 
-/-- **Masek–Paterson Block State-Transition Equivalence Theorem**:
+/-- **Masek-Paterson Block State-Transition Equivalence Theorem**:
 For every positive block size `t > 0` and all lists `u v : List α`, the tiled Four-Russians
 algorithm `masekPatersonDist t ht u v` propagated purely via `blockStep` equals the minimum
 unit-cost edit distance `editDist u v`. -/
@@ -365,7 +365,7 @@ end TiledProofs
 
 /-! ### Computable Examples & `#eval` Verification -/
 
-/-- Convenience wrapper computing Masek–Paterson edit distance on `String`s. -/
+/-- Convenience wrapper computing Masek-Paterson edit distance on `String`s. -/
 def masekPatersonStringDist (t : ℕ) (ht : 0 < t) (s₁ s₂ : String) : ℕ :=
   masekPatersonDist t ht s₁.toList s₂.toList
 

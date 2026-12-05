@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Word Encodings for the Masek–Paterson Lookup Table
+# Word Encodings for the Masek-Paterson Lookup Table
 
 The Four-Russians table is indexed by block inputs and stores block outputs, both packed into
 single naturals so that the word RAM addresses the table in `O(1)`. Block data are represented
