@@ -1,13 +1,13 @@
-# Masek–Paterson Edit Distance in Lean 4
+# Masek-Paterson Edit Distance in Lean 4
 
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.37.0--rc2-blue)](https://lean-lang.org/)
 [![Mathlib4](https://img.shields.io/badge/Mathlib4-v4.37.0--rc2-purple)](https://github.com/leanprover-community/mathlib4)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![CI](https://github.com/TheFangLab/masek-paterson-edit-distance/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/TheFangLab/masek-paterson-edit-distance/actions/workflows/lean_action_ci.yml)
 
-A Lean 4 / Mathlib formalization of the Masek–Paterson ("Four-Russians") algorithm for
-unit-cost Levenshtein edit distance over a fixed alphabet. It proves the algorithm **correct**
-and proves that it runs in **O(mn / log² n + m + n)** time on a word RAM; for m = n this is
+A Lean 4 formalization of the Masek-Paterson ("Four-Russians") algorithm for
+unit-cost Levenshtein edit distance over a fixed alphabet. It proves the algorithm correct
+and proves that it runs in O(mn / log² n + m + n) time on a word RAM; for m = n this is
 O(n² / log² n). No `sorry`, no custom axioms.
 
 ## Main results
